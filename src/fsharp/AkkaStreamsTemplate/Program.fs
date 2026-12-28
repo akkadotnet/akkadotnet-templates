@@ -1,4 +1,5 @@
 ﻿open Akka.Actor
+open Akka.Event
 open Akka.Hosting
 open Akka.Streams
 open Akka.Streams.Dsl
@@ -8,25 +9,37 @@ open AkkaStreamsTemplate
 open System
 open System.Threading
 
-let hostbuilder = HostBuilder()
+// CreateApplicationBuilder registers console logging and reads appsettings.json
+// (if one exists), like any other .NET app
+let builder = Host.CreateApplicationBuilder()
 
-hostbuilder.ConfigureServices(fun services ->
-    services.AddAkka("MyActorSystem", fun b ->
+builder.Services.AddAkka("MyActorSystem", fun b ->
 
-        b.WithActors(fun sys reg resolver -> 
-            let transformActorProps = resolver.Props<TransformActor>()
-            let transformActor = sys.ActorOf(transformActorProps, "transform-actor")
-            reg.Register<TransformActor>(transformActor)) |> ignore
+    b.ConfigureLoggers(fun setup ->
+        // Akka.NET's own filter: events below this level are never created
+        setup.LogLevel <- LogLevel.InfoLevel
 
-    ) |> ignore
+        // replace the default stdout logger with the ILoggerFactory bridge
+        setup.ClearLoggers() |> ignore
+        setup.AddLoggerFactory() |> ignore) |> ignore
+
+    b.WithActors(fun sys reg resolver -> 
+        let transformActorProps = resolver.Props<TransformActor>()
+        let transformActor = sys.ActorOf(transformActorProps, "transform-actor")
+        reg.Register<TransformActor>(transformActor)) |> ignore
+
 ) |> ignore
 
-let host = hostbuilder.Build()
+let host = builder.Build()
 let completionTask = host.RunAsync()
 
 let system = host.Services.GetRequiredService<ActorSystem>()
 
-let transformer = host.Services.GetRequiredService<IRequiredActor<TransformActor>>().ActorRef
+// GetAsync waits until the WithActors delegate above has registered the actor,
+// since the host starts asynchronously
+let transformer =
+    host.Services.GetRequiredService<IRequiredActor<TransformActor>>().GetAsync()
+    |> Async.AwaitTask |> Async.RunSynchronously
 
 let transformTask number = 
                     let cts = new CancellationTokenSource(TimeSpan.FromSeconds(3.0))

@@ -28,24 +28,32 @@ This template uses [Akka.Hosting](https://getakka.net/articles/hosting/intro.htm
 <summary><b>C# Implementation</b></summary>
 
 ```csharp
-hostBuilder.ConfigureServices((context, services) =>
+var builder = Host.CreateApplicationBuilder(args);
+
+builder.Services.AddAkka("MyActorSystem", (akka, serviceProvider) =>
 {
-    services.AddAkka("MyActorSystem", (builder, sp) =>
-    {
-        builder
-            .WithActors((system, registry, resolver) =>
-            {
-                var helloActor = system.ActorOf(Props.Create(() => new HelloActor()), "hello-actor");
-                registry.Register<HelloActor>(helloActor);
-            })
-            .WithActors((system, registry, resolver) =>
-            {
-                var timerActorProps =
-                    resolver.Props<TimerActor>(); // uses Msft.Ext.DI to inject reference to helloActor
-                var timerActor = system.ActorOf(timerActorProps, "timer-actor");
-                registry.Register<TimerActor>(timerActor);
-            });
-    });
+    akka
+        .ConfigureLoggers(setup =>
+        {
+            // Akka.NET's own filter: events below this level are never created
+            setup.LogLevel = LogLevel.InfoLevel;
+
+            // replace the default stdout logger with the ILoggerFactory bridge
+            setup.ClearLoggers();
+            setup.AddLoggerFactory();
+        })
+        .WithActors((system, registry, resolver) =>
+        {
+            var helloActor = system.ActorOf(Props.Create(() => new HelloActor()), "hello-actor");
+            registry.Register<HelloActor>(helloActor);
+        })
+        .WithActors((system, registry, resolver) =>
+        {
+            var timerActorProps =
+                resolver.Props<TimerActor>(); // uses Msft.Ext.DI to inject reference to helloActor
+            var timerActor = system.ActorOf(timerActorProps, "timer-actor");
+            registry.Register<TimerActor>(timerActor);
+        });
 });
 
 // Example actor with dependency injection
@@ -70,17 +78,28 @@ public class TimerActor : ReceiveActor
 <summary><b>F# Implementation</b></summary>
 
 ```fsharp
-let configureAkka (builder: IServiceCollection) =
-    builder.AddAkka("MyActorSystem", (fun (builder: AkkaConfigurationBuilder) (sp: IServiceProvider) ->
-        builder
-            .WithActors(fun (system, registry, _) ->
-                let helloActor = spawn system "hello-actor" (actorOf HelloActor.actorBehavior)
-                registry.Register<HelloActor>(helloActor))
-            .WithActors(fun (system, registry, resolver) ->
-                let timerActorProps = resolver.Props<TimerActor>()
-                let timerActor = system.ActorOf(timerActorProps, "timer-actor")
-                registry.Register<TimerActor>(timerActor))
-        |> ignore))
+let builder = Host.CreateApplicationBuilder()
+
+builder.Services.AddAkka("MyActorSystem", fun b ->
+
+    b.ConfigureLoggers(fun setup ->
+        // Akka.NET's own filter: events below this level are never created
+        setup.LogLevel <- LogLevel.InfoLevel
+
+        // replace the default stdout logger with the ILoggerFactory bridge
+        setup.ClearLoggers() |> ignore
+        setup.AddLoggerFactory() |> ignore) |> ignore
+
+    b.WithActors(fun sys reg  -> 
+        let helloActor = sys.ActorOf(Props.Create<HelloActor>(fun () -> HelloActor()), "hello-actor")
+        reg.Register<HelloActor>(helloActor)) |> ignore
+
+    b.WithActors(fun sys reg resolver -> 
+        let timerActorProps = resolver.Props<TimerActor>()
+        let timerActor = sys.ActorOf(timerActorProps, "timer-actor")
+        reg.Register<TimerActor>(timerActor)) |> ignore
+
+) |> ignore
 
 // Example actor with dependency injection
 type TimerActor =
@@ -103,7 +122,9 @@ type TimerActor =
 
 </details>
 
-In both implementations, the `TimerActor` depends on the `HelloActor`, demonstrating how to use the `DependencyResolver` (the `resolver` parameter) to inject a `IRequiredActor<HelloActor>` into the `TimerActor`'s constructor.
+Both implementations use `Host.CreateApplicationBuilder`, which registers the standard .NET console logger, and `ConfigureLoggers` with `AddLoggerFactory()` to send Akka.NET's logs through the host's `ILoggerFactory`. Your Akka.NET logs and your application's logs end up in the same place, formatted the same way, and filtered by the same `appsettings.json` settings. See [Logging with Microsoft.Extensions.Logging](https://getakka.net/articles/hosting/logging.html) for details.
+
+In both implementations, the `TimerActor` depends on the `HelloActor`, demonstrating how to use the `DependencyResolver` (the `resolver` parameter) to inject a `IRequiredActor<HelloActor>` into the `TimerActor`'s constructor. Reading `IRequiredActor<HelloActor>.ActorRef` in the constructor is safe here because the `HelloActor` is registered by an earlier `WithActors` call, and Akka.Hosting runs `WithActors` delegates in order.
 
 In a real-world scenario, you could just resolve the `HelloActor`'s `IActorRef` via a `registry.Get<HelloActor>` call, which would technically be simpler and cleaner - but we wanted to demonstrate how to use [`Akka.DependencyInjection`](https://getakka.net/articles/actors/dependency-injection.html) here.
 
