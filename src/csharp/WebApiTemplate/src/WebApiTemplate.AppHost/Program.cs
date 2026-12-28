@@ -2,21 +2,20 @@ using Akka.Aspire.Hosting;
 
 var builder = DistributedApplication.CreateBuilder(args);
 
-// The Discovery template symbol selects the backend on instantiation (redis | azure).
-// Only the chosen backend's code + package is compiled.
 var akka = builder.AddAkka("sample-cluster");
 
-#if REDIS
-var redis = builder.AddRedis("akka-discovery");
-akka = akka.WithClustering(redis);
-#elif AZURE
+#if (UseAzureDiscovery)
 var storage = builder.AddAzureStorage("azure-storage").RunAsEmulator();
 var tables = storage.AddTables("akka-discovery");
-akka = akka.WithClustering(tables);
+akka.WithClustering(tables);
+#else
+var redis = builder.AddRedis("akka-discovery");
+akka.WithClustering(redis);
 #endif
 
-builder.AddProject<Projects.WebApiTemplate_App>("app")
+builder.AddDotnetProject("app", "../WebApiTemplate.App/WebApiTemplate.App.csproj")
     .WithHttpEndpoint(name: "http")
+    .WithHttpHealthCheck("/healthz/ready", endpointName: "http")
     .WithReplicas(3)
     .WithReference(akka);
 

@@ -3,7 +3,7 @@
   "author": "Akka",
   "classifications": ["Akka.NET", "Akka.Streams", "Streaming"],
   "name": "Akka.Streams Console Application",
-  "description": "A simple console application that uses Akka.Streams and Akka.Hosting to asynchonrously process data.",
+  "description": "A simple console application that uses Akka.Streams and Akka.Hosting to asynchronously process data.",
   "groupIdentity": "Akka.Streams",
   "identity": "Akka.Streams.FSharp",
   "shortName": "akka.streams",
@@ -21,25 +21,6 @@
         "path": "Program.fs"
     }
   ],
-  "symbols": {
-    "Framework": {
-    "type": "parameter",
-    "description": "The target framework for the project.",
-    "datatype": "choice",
-    "choices": [
-        {
-          "choice": "net8.0",
-          "description": "Target net8.0"
-        },
-        {
-          "choice": "net9.0",
-          "description": "Target net9.0"
-        }
-      ],
-      "replaces": "FrameworkParameter",
-      "defaultValue": "net9.0"
-    }
-  },
   "postActions": [
     {
       "id": "restore",
@@ -49,17 +30,6 @@
         { "text": "Run 'dotnet restore'" }
       ],
       "actionId": "210D431B-A78B-4D2F-B762-4ED3E3EA9025",
-      "continueOnError": true
-    },
-    {
-      "id": "editor",
-      "condition": "(HostIdentifier != \"dotnetcli\" && HostIdentifier != \"dotnetcli-preview\")",
-      "description": "Opens Program.cs in the editor",
-      "manualInstructions": [ ],
-      "actionId": "84C0DA21-51C8-4541-9940-6CA19AF04EE6",
-      "args": {
-        "files": "1"
-      },
       "continueOnError": true
     }
   ]

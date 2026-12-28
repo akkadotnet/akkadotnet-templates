@@ -4,10 +4,10 @@ This is a simple template designed to incorporate [Akka.NET](https://getakka.net
 
 ## Installation
 
-To use this template, first you must install the `Akka.Templates` package from NuGet:
+Install the .NET 10 SDK and the `Akka.Templates` package from NuGet.
 
 ```shell
-dotnet new -i "Akka.Templates::*"
+dotnet new install Akka.Templates
 ```
 
 From there, you can use this template via the following command:
@@ -22,7 +22,7 @@ dotnet new akka.streams -n "your-project-name" -lang F#
 
 ## How It Works
 
-This template uses [Akka.Hosting](https://github.com/akkadotnet/Akka.Hosting), as a best practice for managing the lifecycle of Akka.NET applications and for integrating with the Microsoft.Extensions ecosystem.
+This template uses [Akka.Hosting](https://getakka.net/articles/hosting/intro.html), as a best practice for managing the lifecycle of Akka.NET applications and for integrating with the Microsoft.Extensions ecosystem.
 
 ```csharp
 hostBuilder.ConfigureServices((context, services) =>

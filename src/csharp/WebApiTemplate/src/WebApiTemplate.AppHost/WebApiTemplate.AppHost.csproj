@@ -1,17 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <Sdk Name="Aspire.AppHost.Sdk" Version="13.3.5" />
-
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
     <IsAspireHost>true</IsAspireHost>
     <IsPackable>false</IsPackable>
-    <!-- Set by the template Discovery symbol on instantiation (redis | azure).
-         Emits a REDIS or AZURE define so Program.cs compiles only the selected backend. -->
+    <!-- Keep package references aligned with the backend selected at generation time. -->
     <DiscoveryBackend>DiscoveryBackendParameter</DiscoveryBackend>
-    <DefineConstants>$(DefineConstants);$(DiscoveryBackend.ToUpperInvariant())</DefineConstants>
   </PropertyGroup>
 
   <!-- Only the chosen backend's package is referenced; the other is never restored. -->
@@ -25,10 +22,7 @@
   <ItemGroup>
     <PackageReference Include="Aspire.Hosting.AppHost" />
     <PackageReference Include="Akka.Aspire.Hosting" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\WebApiTemplate.App\WebApiTemplate.App.csproj" />
+    <PackageReference Include="Aspire.Hosting.Dotnet" />
   </ItemGroup>
 
 </Project>

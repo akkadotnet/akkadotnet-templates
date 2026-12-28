@@ -10,10 +10,12 @@ All of these templates are designed to be simple and provide you with a relative
 
 ## Installation
 
+The templates require the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+
 To install these templates, just install the `Akka.Templates` package from NuGet:
 
 ```shell
-dotnet new install "Akka.Templates::*"
+dotnet new install Akka.Templates
 ```
 
 To upgrade these templates to a newer version:
@@ -35,7 +37,7 @@ The following templates are available as part of the `Akka.Templates` package:
 
 | Template     | Short Name  | Description                                                                                                                                                                                                                                                              | Languages |
 |--------------|-------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|
-| [Akka.Cluster.WebApi](https://github.com/akkadotnet/akkadotnet-templates/blob/dev/docs/WebApiTemplate.md)  | akka.cluster.webapi  | A template for building ASP.NET HTTP APIs on top of an Akka.NET Cluster. Uses Akka.Cluster.Sharding and, optionally: Akka.Management + Akka.Persistence.Azure + Akka.Azure.Discovery. This template is meant as a starter for building distributed systems with Akka.NET | C# |
+| [Akka.Cluster.WebApi](https://github.com/akkadotnet/akkadotnet-templates/blob/dev/docs/WebApiTemplate.md)  | akka.cluster.webapi  | A template for building ASP.NET HTTP APIs on top of an Akka.NET Cluster. Uses Aspire, Akka.Cluster.Sharding, and Akka.Management, with Redis or Azure Table Storage for discovery. | C# |
 | [Akka.Console](https://github.com/akkadotnet/akkadotnet-templates/blob/dev/docs/ConsoleTemplate.md) | akka.console | This is a simple template designed to incorporate local [Akka.NET](https://getakka.net/) into a console application.                                                                                                                                                     | C#, F# |
 | [Akka.Streams](https://github.com/akkadotnet/akkadotnet-templates/blob/dev/docs/AkkaStreamsTemplate.md) | akka.streams | This is a simple template designed to incorporate [Akka.NET](https://getakka.net/)'s [Akka.Streams APIs](https://getakka.net/articles/streams/introduction.html) into a local console template.                                                                          | C#, F# |
 

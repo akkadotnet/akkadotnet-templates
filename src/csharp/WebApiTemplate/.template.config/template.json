@@ -29,6 +29,10 @@
       ],
       "replaces": "DiscoveryBackendParameter",
       "defaultValue": "redis"
+    },
+    "UseAzureDiscovery": {
+      "type": "computed",
+      "value": "(Discovery == \"azure\")"
     }
   },
   "sourceName": "WebApiTemplate",

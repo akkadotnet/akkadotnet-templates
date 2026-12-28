@@ -1,3 +1,10 @@
+#### 1.5.0 December 27th 2026 ####
+
+* All generated projects target .NET 10. Console and Streams now generate .NET 10 projects in both C# and F#.
+* Updated the generated projects to Akka.NET 1.5.76 and refreshed the Web API dependencies for Aspire, Swagger, Petabridge.Cmd, and xUnit.
+* Fixed the generated Web API AppHost wiring for Redis and Azure Table Storage discovery.
+* Updated the Web API guide and generated GitHub Actions workflow for .NET 10 and Aspire.
+
 #### 1.4.0 September 21st 2026 ####
 
 * WebApi template: migrated to .NET Aspire for local development and orchestration. A new `WebApiTemplate.AppHost` project replaces the previous Docker Compose and Azurite setup, and the template now targets .NET 10.
