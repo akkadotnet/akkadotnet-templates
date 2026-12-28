@@ -1,24 +1,33 @@
 ﻿open Akka.Actor
+open Akka.Event
 open Akka.Hosting
 open Microsoft.Extensions.Hosting
 open AkkaConsoleTemplate
 
-let hostbuilder = HostBuilder()
+// CreateApplicationBuilder registers console logging and reads appsettings.json
+// (if one exists), like any other .NET app
+let builder = Host.CreateApplicationBuilder()
 
-hostbuilder.ConfigureServices(fun services ->
-    services.AddAkka("MyActorSystem", fun b ->
+builder.Services.AddAkka("MyActorSystem", fun b ->
 
-        b.WithActors(fun sys reg  -> 
-            let helloActor = sys.ActorOf(Props.Create<HelloActor>(fun () -> HelloActor()), "hello-actor")
-            reg.Register<HelloActor>(helloActor)) |> ignore
+    b.ConfigureLoggers(fun setup ->
+        // Akka.NET's own filter: events below this level are never created
+        setup.LogLevel <- LogLevel.InfoLevel
 
-        b.WithActors(fun sys reg resolver -> 
-            let timerActorProps = resolver.Props<TimerActor>()
-            let timerActor = sys.ActorOf(timerActorProps, "timer-actor")
-            reg.Register<TimerActor>(timerActor)) |> ignore
+        // replace the default stdout logger with the ILoggerFactory bridge
+        setup.ClearLoggers() |> ignore
+        setup.AddLoggerFactory() |> ignore) |> ignore
 
-    ) |> ignore
+    b.WithActors(fun sys reg  -> 
+        let helloActor = sys.ActorOf(Props.Create<HelloActor>(fun () -> HelloActor()), "hello-actor")
+        reg.Register<HelloActor>(helloActor)) |> ignore
+
+    b.WithActors(fun sys reg resolver -> 
+        let timerActorProps = resolver.Props<TimerActor>()
+        let timerActor = sys.ActorOf(timerActorProps, "timer-actor")
+        reg.Register<TimerActor>(timerActor)) |> ignore
+
 ) |> ignore
 
-let host = hostbuilder.Build()
+let host = builder.Build()
 host.RunAsync().Wait()
