@@ -8,14 +8,14 @@ using WebApiTemplate.Domain;
 
 namespace WebApiTemplate.App.Tests;
 
-public class CounterActorSpecs : TestKit
+public sealed class CounterActorSpecs : TestKit
 {
-    public CounterActorSpecs(ITestOutputHelper output) : base(output:output)
+    public CounterActorSpecs(ITestOutputHelper output) : base(output: output)
     {
     }
     
-    [Fact]
-    public void CounterActor_should_follow_Protocol()
+    [Fact(DisplayName = "Counter actor applies commands in order before returning its value")]
+    public async Task Should_ReturnUpdatedValue_When_CommandsAreProcessed()
     {
         // arrange (counter actor parent is already running)
         var counterActor = ActorRegistry.Get<CounterActor>();
@@ -38,9 +38,10 @@ public class CounterActorSpecs : TestKit
         }
 
         // assert
-        var counter = (Counter)FishForMessage(c => c is Counter);
-        counter.CounterId.Should().Be(counterId1);
-        counter.CurrentValue.Should().Be(3+10-5+2);
+        var counter = await FishForMessageAsync<Counter>(_ => true, TimeSpan.FromSeconds(5),
+            cancellationToken: TestContext.Current.CancellationToken);
+        Assert.Equal(counterId1, counter.CounterId);
+        Assert.Equal(3 + 10 - 5 + 2, counter.CurrentValue);
     }
 
     protected override void ConfigureServices(HostBuilderContext context, IServiceCollection services)

@@ -5,24 +5,20 @@
 
 
   <PropertyGroup Label="SharedVersions">
-      <AkkaVersion>1.5.70</AkkaVersion>
-      <AkkaHostingVersion>1.5.70</AkkaHostingVersion>
-      <AkkaManagementVersion>1.5.70</AkkaManagementVersion>
-      <AkkaAspireVersion>1.5.70</AkkaAspireVersion>
-      <AspireHostingVersion>13.3.5</AspireHostingVersion>
-      <PbmVersion>1.4.4</PbmVersion>
+      <AkkaVersion>1.5.76</AkkaVersion>
+      <AspireHostingVersion>17.0.2</AspireHostingVersion>
+      <PbmVersion>1.5.2</PbmVersion>
   </PropertyGroup>
 
   <!-- Akka.NET Package Versions -->
   <ItemGroup>
     <PackageVersion Include="Akka" Version="$(AkkaVersion)" />
-    <PackageVersion Include="Akka.Aspire" Version="$(AkkaAspireVersion)" />
-    <PackageVersion Include="Akka.Aspire.Hosting" Version="$(AkkaAspireVersion)" />
-    <PackageVersion Include="Akka.Cluster.Hosting" Version="$(AkkaHostingVersion)" />
-    <PackageVersion Include="Akka.Discovery.Azure" Version="$(AkkaManagementVersion)" />
-    <PackageVersion Include="Akka.Discovery.Redis" Version="$(AkkaManagementVersion)" />
-    <PackageVersion Include="Akka.Management" Version="$(AkkaManagementVersion)" />
-    <PackageVersion Include="Akka.Persistence.Azure.Hosting" Version="1.5.60" />
+    <PackageVersion Include="Akka.Aspire" Version="$(AkkaVersion)" />
+    <PackageVersion Include="Akka.Aspire.Hosting" Version="$(AkkaVersion)" />
+    <PackageVersion Include="Akka.Cluster.Hosting" Version="$(AkkaVersion)" />
+    <PackageVersion Include="Akka.Discovery.Azure" Version="$(AkkaVersion)" />
+    <PackageVersion Include="Akka.Discovery.Redis" Version="$(AkkaVersion)" />
+    <PackageVersion Include="Akka.Management" Version="$(AkkaVersion)" />
     <PackageVersion Include="Petabridge.Cmd.Cluster.Sharding" Version="$(PbmVersion)" />
     <PackageVersion Include="Petabridge.Cmd.Cluster" Version="$(PbmVersion)" />
     <PackageVersion Include="Petabridge.Cmd.Remote" Version="$(PbmVersion)" />
@@ -31,24 +27,20 @@
   <!-- Aspire Package Versions -->
   <ItemGroup>
     <PackageVersion Include="Aspire.Hosting.AppHost" Version="$(AspireHostingVersion)" />
+    <PackageVersion Include="Aspire.Hosting.Dotnet" Version="$(AspireHostingVersion)" />
     <PackageVersion Include="Aspire.Hosting.Azure.Storage" Version="$(AspireHostingVersion)" />
     <PackageVersion Include="Aspire.Hosting.Redis" Version="$(AspireHostingVersion)" />
   </ItemGroup>
 
   <!-- ASP.NET Core Package Versions -->
   <ItemGroup>
-    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.0" />
-    <PackageVersion Include="Swashbuckle.AspNetCore" Version="7.2.0" />
-    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.0" />
+    <PackageVersion Include="Swashbuckle.AspNetCore" Version="11.0.1" />
   </ItemGroup>
 
   <!-- Test Package Versions -->
   <ItemGroup>
-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
-    <PackageVersion Include="xunit.v3" Version="3.2.2" />
-    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.0" />
-    <PackageVersion Include="FluentAssertions" Version="7.0.0" />
-    <PackageVersion Include="coverlet.collector" Version="6.0.3" />
-    <PackageVersion Include="Akka.Hosting.TestKit" Version="$(AkkaHostingVersion)" />
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
+    <PackageVersion Include="coverlet.MTP" Version="10.1.1" />
+    <PackageVersion Include="Akka.Hosting.TestKit" Version="$(AkkaVersion)" />
   </ItemGroup>
 </Project>

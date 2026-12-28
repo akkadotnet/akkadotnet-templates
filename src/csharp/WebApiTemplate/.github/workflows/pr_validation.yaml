@@ -12,6 +12,9 @@ on:
       - dev
       - main
 
+permissions:
+  contents: read
+
 jobs:
   test:
     name: Test-${{matrix.os}}
@@ -23,40 +26,34 @@ jobs:
 
     steps:
       - name: "Checkout"
-        uses: actions/checkout@v3.0.2
+        uses: actions/checkout@v6
         with:
-          lfs: true
-          fetch-depth: 0
+          persist-credentials: false
 
       - name: "Install .NET SDK"
-        uses: actions/setup-dotnet@v2.1.0
+        uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: |
-            8.0.x
-          global-json-file: "./global.json"
+          global-json-file: global.json
 
       - name: "dotnet build"
         run: dotnet build -c Release
 
       - name: "dotnet test"
-        run: dotnet test -c Release
+        run: dotnet test -c Release --no-build
 
   docker:
     name: Docker
     runs-on: ubuntu-latest
     steps:
       - name: "Checkout"
-        uses: actions/checkout@v3.0.2
+        uses: actions/checkout@v6
         with:
-          lfs: true
-          fetch-depth: 0
+          persist-credentials: false
 
       - name: "Install .NET SDK"
-        uses: actions/setup-dotnet@v2.1.0
+        uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: |
-            8.0.x
-          global-json-file: "./global.json"
+          global-json-file: global.json
 
       - name: "dotnet docker"
-        run: dotnet publish --os linux --arch x64 -c Release -p:PublishProfile=DefaultContainer
+        run: dotnet publish ./src/WebApiTemplate.App -c Release -t:PublishContainer

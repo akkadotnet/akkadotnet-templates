@@ -6,7 +6,6 @@
     </PropertyGroup>
 
     <PropertyGroup Label="Build">
-        <LangVersion>latest</LangVersion>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
     </PropertyGroup>

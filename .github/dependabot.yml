@@ -20,7 +20,7 @@ updates:
     time: "11:00"
 
 - package-ecosystem: github-actions
-  directory: "/src/WebApiTemplate"
+  directory: "/src/csharp/WebApiTemplate"
   schedule:
     interval: daily
     time: "11:00"
@@ -38,13 +38,19 @@ updates:
     time: "11:00"
 
 - package-ecosystem: nuget
-  directory: "/src/WebApiTemplate"
+  directory: "/src/csharp/WebApiTemplate"
   schedule:
     interval: daily
     time: "11:00"
 
 - package-ecosystem: nuget
   directory: "/src/fsharp/AkkaConsoleTemplate"
+  schedule:
+    interval: daily
+    time: "11:00"
+
+- package-ecosystem: nuget
+  directory: "/src/fsharp/AkkaStreamsTemplate"
   schedule:
     interval: daily
     time: "11:00"
