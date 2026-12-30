@@ -8,8 +8,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Akka.Hosting" Version="1.5.76" />
-    <PackageReference Include="Akka.Streams" Version="1.5.76" />
+    <PackageReference Include="Akka.Hosting" Version="1.5.77" />
+    <PackageReference Include="Akka.Streams" Version="1.5.77" />
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
   </ItemGroup>
 
